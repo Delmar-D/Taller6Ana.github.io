@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Trabajo - Proyectos 6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .sustainability-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid;
+        }
+        
+        .stat-card.creditos { border-color: #2ecc71; }
+        .stat-card.entrega1 { border-color: #3498db; }
+        .stat-card.entrega2 { border-color: #e74c3c; }
+        .stat-card.asistencia { border-color: #f39c12; }
+        
+        .stat-card h3 {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ecf0f1;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #7f8c8d;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab:hover {
+            color: #2c3e50;
+        }
+        
+        .tab.active {
+            color: #27ae60;
+            border-bottom-color: #27ae60;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #ecf0f1;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        
+        .timeline-item.entrega { border-color: #e74c3c; }
+        .timeline-item.guia { border-color: #3498db; }
+        .timeline-item.clase { border-color: #95a5a6; }
+        .timeline-item.final { border-color: #2ecc71; }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid;
+            border-color: inherit;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+        
+        .timeline-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .timeline-description {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .video-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #e74c3c;
+        }
+        
+        .video-section h4 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .video-section h4::before {
+            content: "🎥";
+        }
+        
+        .video-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+        
+        .video-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .video-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .video-list a {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .video-list a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        
+        .video-list a::before {
+            content: "▶";
+            color: #e74c3c;
+            font-size: 0.8em;
+        }
+        
+        .priority {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .priority.alta {
+            background: #ffe5e5;
+            color: #e74c3c;
+        }
+        
+        .priority.media {
+            background: #fff3cd;
+            color: #f39c12;
+        }
+        
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .week-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .week-card h3 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .week-tasks {
+            list-style: none;
+        }
+        
+        .week-tasks li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.95em;
+        }
+        
+        .week-tasks li:last-child {
+            border-bottom: none;
+        }
+        
+        .tips {
+            background: #d4edda;
+            border-left: 4px solid #2ecc71;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .tips h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        
+        .tips ul {
+            margin-left: 20px;
+        }
+        
+        .tips li {
+            margin: 8px 0;
+            color: #155724;
+        }
+        
+        .recursos {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .recursos h3 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+        
+        .recursos ul {
+            margin-left: 20px;
+        }
+        
+        .recursos li {
+            margin: 8px 0;
+            color: #0c5460;
+        }
+        
+        .guia-box {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .guia-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .guia-content {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .guia-content ul {
+            margin-left: 20px;
+        }
+        
+        .guia-content li {
+            margin: 8px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .resource-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin: 15px 0;
+        }
+        
+        .resource-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .resource-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .resource-links a {
+            color: #3498db;
+            text-decoration: none;
+            padding: 8px 12px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .resource-links a:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        .evaluation-grid {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 15px;
+            margin: 10px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .evaluation-grid.header {
+            background: #27ae60;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Proyectos 6</h1>
+            <p>Proyectos Urbanos y Arquitectónicos Sostenibles con Vivienda Colectiva</p>
+            <div class="sustainability-badge">Metodología ABP - Sostenibilidad Urbana - Cambio Climático</div>
+            <p style="font-size: 0.9em; margin-top: 15px;">Universidad Nacional de Colombia | Semestre 2026-1S</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card creditos">
+                <h3>Créditos</h3>
+                <div class="value">6</div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Eje Fundamental</p>
+            </div>
+            <div class="stat-card entrega1">
+                <h3>6 Entregas Parciales</h3>
+                <div class="value">70%</div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Evaluaciones Progresivas</p>
+            </div>
+            <div class="stat-card entrega2">
+                <h3>Entrega Final</h3>
+                <div class="value">30%</div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Anteproyecto Completo</p>
+            </div>
+            <div class="stat-card asistencia">
+                <h3>Asistencia Mínima</h3>
+                <div class="value">90%</div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Obligatoria</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('cronograma')">📅 Cronograma</button>
+                <button class="tab" onclick="showTab('guias')">📋 Guías del Curso</button>
+                <button class="tab" onclick="showTab('videos')">🎥 Videos & TED Talks</button>
+                <button class="tab" onclick="showTab('recursos')">📚 Recursos</button>
+                <button class="tab" onclick="showTab('evaluacion')">📊 Evaluación</button>
+            </div>
+            
+            <!-- CRONOGRAMA -->
+            <div id="cronograma" class="tab-content active">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">Cronograma del Semestre</h2>
+                
+                <div class="tips">
+                    <h3>🎯 Objetivo del Curso</h3>
+                    <p style="color: #155724; margin-top: 10px;">
+                        Proyectar conjuntos de edificios con vivienda colectiva sostenibles, agrupados para conformar espacios urbanos significativos a escala de barrio, con el fin de solucionar problemas de sostenibilidad urbana en Colombia y de adaptación al cambio climático.
+                    </p>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Feb 3-5 - Semana 1</div>
+                        <div class="timeline-title">Introducción al Curso</div>
+                        <div class="timeline-description">
+                            • Presentación del curso (Castañeda)<br>
+                            • Presentación área de intervención (Ortiz)<br>
+                            • Conformación de grupos de trabajo<br>
+                            • Presentación Guía 1: Evaluación sostenibilidad barrial<br><br>
+                            <strong>Lectura:</strong> ONU (1987-2015), Castañeda (2022)
+                        </div>
+                        <div class="video-section">
+                            <h4>Videos Recomendados</h4>
+                            <ul class="video-list">
+                                <li><a href="https://www.youtube.com/watch?v=CsrOD6IYq5c" target="_blank">¿Qué es la Sostenibilidad Urbana? - Explicación completa</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=lHL8kR9FHjQ" target="_blank">Ciudades Sostenibles y Desarrollo Urbano</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=AhebHr5paqU" target="_blank">ODS 11: Ciudades y Comunidades Sostenibles</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Feb 10-12 - Semana 2</div>
+                        <div class="timeline-title">Laboratorio: Story Board del Barrio</div>
+                        <div class="timeline-description">
+                            • Taller: Story board atributos del barrio (Bitácora)<br>
+                            • Asesorías de proyecto<br>
+                            • Conferencia escuela<br><br>
+                            <strong>Actividad:</strong> Análisis fotográfico y narrativo del barrio
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item entrega">
+                        <div class="timeline-date">Feb 17 - Semana 3</div>
+                        <div class="timeline-title">📌 ENTREGA 1: Evaluación Sostenibilidad Barrial (10%)</div>
+                        <div class="timeline-description">
+                            <strong>Entregables:</strong><br>
+                            • Story board con análisis de atributos de sostenibilidad<br>
+                            • Evaluación de indicadores urbanos del barrio<br>
+                            • Diagnóstico de problemas y potencialidades<br>
+                            • Matriz de evaluación de sostenibilidad<br><br>
+                            <strong>Lectura:</strong> POT (2014), Castañeda (2022), Guía 2
+                        </div>
+                        <span class="priority alta">ENTREGA OBLIGATORIA - 10%</span>
+                    </div>
+                    
+                    <div class="timeline-item guia">
+                        <div class="timeline-date">Feb 19 - Semana 3</div>
+                        <div class="timeline-title">Presentación Guía 2</div>
+                        <div class="timeline-description">
+                            • Guía 2: Formulación esquema básico urbano sostenible<br>
+                            • Conferencia: Tipos de espacios urbanos (Ortiz)<br>
+                            • Inicio fase de formulación urbana
+                        </div>
+                        <div class="video-section">
+                            <h4>Videos Recomendados</h4>
+                            <ul class="video-list">
+                                <li><a href="https://www.ted.com/talks/peter_calthorpe_7_principles_for_building_better_cities?language=es" target="_blank">TED: 7 Principios para construir mejores ciudades</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=HY3G9q2tEEs" target="_blank">Espacios públicos y vida urbana - Jan Gehl</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=IFjD3NMv6Kw" target="_blank">Diseño urbano sostenible: casos de estudio</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Feb 24 - Mar 5 - Semanas 4-5</div>
+                        <div class="timeline-title">Laboratorios: Formulación Urbana</div>
+                        <div class="timeline-description">
+                            • Laboratorio: Matriz de atributos y lluvia de ideas<br>
+                            • Laboratorio: Matriz de atributos y esquema básico<br>
+                            • Asesorías de proyecto<br>
+                            • Producción de maqueta urbana<br>
+                            • Conferencia escuela
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item entrega">
+                        <div class="timeline-date">Mar 10 - Semana 6</div>
+                        <div class="timeline-title">📌 ENTREGA 2: Esquema Básico Urbano Sostenible (10%)</div>
+                        <div class="timeline-description">
+                            <strong>Entregables:</strong><br>
+                            • Esquema básico urbano a escala de barrio<br>
+                            • Maqueta volumétrica del conjunto<br>
+                            • Matriz de atributos de sostenibilidad aplicados<br>
+                            • Implantación general del proyecto<br>
+                            • Definición de espacios públicos<br><br>
+                            <strong>Lectura:</strong> Rogers (2000), Castañeda (2022), Guía 3
+                        </div>
+                        <span class="priority alta">ENTREGA OBLIGATORIA - 10%</span>
+                        <div class="video-section">
+                            <h4>Videos Inspiración</h4>
+                            <ul class="video-list">
+                                <li><a href="https://www.youtube.com/watch?v=QFAVvhIlk3w" target="_blank">Vauban, Friburgo: Barrio sostenible modelo</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=5uY8MmwZ01E" target="_blank">BedZED: Comunidad carbono neutral en Londres</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=oRQPJJ6uWaI" target="_blank">Nordhavn: Barrio sostenible de Copenhague</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item guia">
+                        <div class="timeline-date">Mar 12-19 - Semanas 6-7</div>
+                        <div class="timeline-title">Guía 3: Anteproyecto Urbano</div>
+                        <div class="timeline-description">
+                            • Presentación Guía 3: Diseño anteproyecto urbano sostenible<br>
+                            • Asesorías intensivas<br>
+                            • Producción de maqueta urbana detallada<br>
+                            • Desarrollo de espacios públicos y circulaciones
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item entrega">
+                        <div class="timeline-date">Mar 24 - Semana 8</div>
+                        <div class="timeline-title">📌 ENTREGA 3: Anteproyecto Urbano Sostenible (20%)</div>
+                        <div class="timeline-description">
+                            <strong>Entregables:</strong><br>
+                            • Anteproyecto urbano completo<br>
+                            • Maqueta urbana a escala<br>
+                            • Planta general con espacios públicos<br>
+                            • Cortes urbanos<br>
+                            • Perfiles viales<br>
+                            • Memoria de sostenibilidad aplicada<br>
+                            • Indicadores urbanos cumplidos
+                        </div>
+                        <span class="priority alta">ENTREGA MAYOR - 20%</span>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Mar 26 - Semana 8</div>
+                        <div class="timeline-title">Asesorías + Conferencia</div>
+                        <div class="timeline-description">
+                            • Retroalimentación de entregas<br>
+                            • Conferencia escuela<br>
+                            • Preparación para fase arquitectónica
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase" style="border-color: #95a5a6;">
+                        <div class="timeline-date">Mar 31 - Abr 2</div>
+                        <div class="timeline-title">🏖️ SEMANA SANTA</div>
+                        <div class="timeline-description">
+                            Receso académico
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item guia">
+                        <div class="timeline-date">Abr 7-16 - Semanas 9-10</div>
+                        <div class="timeline-title">Guía 4: Esquema Básico Arquitectónico</div>
+                        <div class="timeline-description">
+                            • Presentación Guía 4: Programa y ciudad<br>
+                            • Conferencia: Tipología de la vivienda sostenible (Castañeda)<br>
+                            • Exposición en proceso<br>
+                            • Asesorías intensivas<br>
+                            • Conferencia escuela<br><br>
+                            <strong>Lectura:</strong> Sherwood (1983), Castañeda (2022), Guía 4
+                        </div>
+                        <div class="video-section">
+                            <h4>Videos Recomendados</h4>
+                            <ul class="video-list">
+                                <li><a href="https://www.youtube.com/watch?v=0aUav1lx3rA" target="_blank">Vivienda colectiva: historia y evolución</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=SaJcKbR2eZc" target="_blank">Vivienda social sostenible - casos latinoamericanos</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=OQRT_XQzBnE" target="_blank">Alejandro Aravena: Vivienda incremental</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=o0I0Poe3qlg" target="_blank">Vivienda colectiva contemporánea</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item entrega">
+                        <div class="timeline-date">Abr 21 - Semana 11</div>
+                        <div class="timeline-title">📌 ENTREGA 4: Esquema Básico Arquitectónico (10%)</div>
+                        <div class="timeline-description">
+                            <strong>Entregables:</strong><br>
+                            • Esquema básico de edificios de vivienda<br>
+                            • Programa arquitectónico detallado<br>
+                            • Plantas de tipologías de vivienda<br>
+                            • Relación vivienda-ciudad<br>
+                            • Volumetría general<br>
+                            • Maqueta de trabajo<br><br>
+                            <strong>Lectura:</strong> NSR (2010), Castañeda (2022)
+                        </div>
+                        <span class="priority alta">ENTREGA OBLIGATORIA - 10%</span>
+                    </div>
+                    
+                    <div class="timeline-item guia">
+                        <div class="timeline-date">Abr 23 - Semana 11</div>
+                        <div class="timeline-title">Guía 5: Anteproyecto Arquitectónico</div>
+                        <div class="timeline-description">
+                            • Presentación Guía 5: Diseño anteproyecto arquitectónico<br>
+                            • Conferencia: Estructura de la vivienda sostenible (Castañeda)<br>
+                            • Inicio fase de desarrollo arquitectónico
+                        </div>
+                        <div class="video-section">
+                            <h4>Videos Recomendados</h4>
+                            <ul class="video-list">
+                                <li><a href="https://www.youtube.com/watch?v=jHUMaJphBdE" target="_blank">Estructura y sostenibilidad en vivienda</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=2T7rmLki8Z8" target="_blank">Sistemas estructurales en vivienda colectiva</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=pP7Lvi5KsIM" target="_blank">Bioclimática en vivienda - estrategias pasivas</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Abr 28 - May 7 - Semanas 12-13</div>
+                        <div class="timeline-title">Desarrollo Anteproyecto</div>
+                        <div class="timeline-description">
+                            • Conferencia: Lenguaje de la vivienda sostenible (Castañeda)<br>
+                            • Asesorías continuas<br>
+                            • Conferencia escuela<br>
+                            • Desarrollo de plantas, cortes, fachadas<br>
+                            • Trabajo en detalles constructivos<br><br>
+                            <strong>Lectura:</strong> De la Puerta (2010), Castañeda (2022), Guía 5
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item entrega">
+                        <div class="timeline-date">May 12 - Semana 14</div>
+                        <div class="timeline-title">📌 ENTREGA 5: Anteproyecto Arquitectónico (20%)</div>
+                        <div class="timeline-description">
+                            <strong>Entregables:</strong><br>
+                            • Anteproyecto arquitectónico completo<br>
+                            • Plantas arquitectónicas (todas las tipologías)<br>
+                            • Cortes arquitectónicos<br>
+                            • Fachadas (todas las orientaciones)<br>
+                            • Detalles constructivos sostenibles<br>
+                            • Sistema estructural definido<br>
+                            • Lenguaje arquitectónico coherente<br>
+                            • Maqueta arquitectónica<br>
+                            • Memoria de sostenibilidad
+                        </div>
+                        <span class="priority alta">ENTREGA MAYOR - 20%</span>
+                    </div>
+                    
+                    <div class="timeline-item guia">
+                        <div class="timeline-date">May 14-21 - Semanas 14-15</div>
+                        <div class="timeline-title">Guía 6: Preparación Entrega Final</div>
+                        <div class="timeline-description">
+                            • Presentación Guía 6: Entrega final<br>
+                            • Asesorías finales<br>
+                            • Elaboración de entrega final<br>
+                            • Producción de láminas y maqueta final<br>
+                            • Preparación de presentación
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item final">
+                        <div class="timeline-date">May 26 - Semana 16</div>
+                        <div class="timeline-title">🏆 ENTREGA FINAL (30%)</div>
+                        <div class="timeline-description">
+                            <strong>Anteproyecto Urbano Arquitectónico Sostenible Completo</strong><br><br>
+                            <strong>Entregables:</strong><br>
+                            • Proyecto urbano completo (escala barrio)<br>
+                            • Proyecto arquitectónico detallado (edificios)<br>
+                            • Maqueta final de conjunto<br>
+                            • Memoria de sostenibilidad integral<br>
+                            • Aplicación completa de atributos e indicadores<br>
+                            • Láminas de presentación profesional<br>
+                            • Documentación técnica completa<br>
+                            • Renders y visualizaciones<br>
+                            • Presentación oral del proyecto
+                        </div>
+                        <span class="priority alta">ENTREGA FINAL - 30%</span>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">May 28 - Semana 16</div>
+                        <div class="timeline-title">Ronda de Talleres</div>
+                        <div class="timeline-description">
+                            • Exposición de todos los proyectos<br>
+                            • Retroalimentación final<br>
+                            • Cierre del semestre
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GUÍAS -->
+            <div id="guias" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">📋 Guías del Curso (ABP)</h2>
+                
+                <div class="tips">
+                    <h3>📚 Metodología del Curso</h3>
+                    <p style="color: #155724; margin-top: 10px;">
+                        El curso aplica una metodología activa tipo <strong>ABP (Aprendizaje Basado en Problemas)</strong>. Cada ejercicio se entrega mediante una guía que contiene: objetivos, metodología, entregables, criterios de evaluación y atributos de sostenibilidad.
+                    </p>
+                </div>
+                
+                <div class="guia-box">
+                    <h3>📝 Guía 1: Evaluación de la Sostenibilidad Barrial</h3>
+                    <div class="guia-content">
+                        <strong>Objetivo:</strong> Comprender y evaluar la sostenibilidad urbana a escala de barrio<br><br>
+                        <strong>Actividades:</strong>
+                        <ul>
+                            <li>Story board fotográfico del barrio</li>
+                            <li>Análisis de atributos de sostenibilidad</li>
+                            <li>Evaluación con indicadores urbanos</li>
+                            <li>Diagnóstico de problemas y potencialidades</li>
+                        </ul>
+                        <strong>Entrega:</strong> 17 de febrero (10%)
+                    </div>
+                </div>
+                
+                <div class="guia-box" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                    <h3>📝 Guía 2: Formulación Esquema Básico Urbano Sostenible</h3>
+                    <div class="guia-content">
+                        <strong>Objetivo:</strong> Formular un esquema urbano sostenible aplicando atributos<br><br>
+                        <strong>Actividades:</strong>
+                        <ul>
+                            <li>Matriz de atributos de sostenibilidad</li>
+                            <li>Lluvia de ideas urbanas</li>
+                            <li>Esquema básico de implantación</li>
+                            <li>Definición de espacios públicos</li>
+                            <li>Producción de maqueta urbana</li>
+                        </ul>
+                        <strong>Entrega:</strong> 10 de marzo (10%)
+                    </div>
+                </div>
+                
+                <div class="guia-box" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+                    <h3>📝 Guía 3: Diseño Anteproyecto Urbano Sostenible</h3>
+                    <div class="guia-content">
+                        <strong>Objetivo:</strong> Diseñar un anteproyecto urbano sostenible a escala de barrio<br><br>
+                        <strong>Actividades:</strong>
+                        <ul>
+                            <li>Desarrollo del esquema urbano</li>
+                            <li>Diseño de espacios públicos significativos</li>
+                            <li>Sistema de movilidad sostenible</li>
+                            <li>Infraestructura verde</li>
+                            <li>Maqueta urbana detallada</li>
+                        </ul>
+                        <strong>Entrega:</strong> 24 de marzo (20%)
+                    </div>
+                </div>
+                
+                <div class="guia-box" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+                    <h3>📝 Guía 4: Diseño Esquema Básico Arquitectónico</h3>
+                    <div class="guia-content">
+                        <strong>Objetivo:</strong> Diseñar el esquema básico de los edificios (programa y ciudad)<br><br>
+                        <strong>Actividades:</strong>
+                        <ul>
+                            <li>Definición del programa arquitectónico</li>
+                            <li>Tipologías de vivienda</li>
+                            <li>Relación edificios-espacio público</li>
+                            <li>Esquema volumétrico</li>
+                            <li>Accesibilidad y circulaciones</li>
+                        </ul>
+                        <strong>Entrega:</strong> 21 de abril (10%)
+                    </div>
+                </div>
+                
+                <div class="guia-box" style="background: linear-gradient(135deg, #16a085 0%, #138d75 100%);">
+                    <h3>📝 Guía 5: Diseño Anteproyecto Arquitectónico</h3>
+                    <div class="guia-content">
+                        <strong>Objetivo:</strong> Desarrollar el anteproyecto arquitectónico (estructura y lenguaje)<br><br>
+                        <strong>Actividades:</strong>
+                        <ul>
+                            <li>Plantas arquitectónicas completas</li>
+                            <li>Sistema estructural sostenible</li>
+                            <li>Cortes y fachadas</li>
+                            <li>Lenguaje arquitectónico</li>
+                            <li>Detalles constructivos sostenibles</li>
+                            <li>Estrategias bioclimáticas</li>
+                        </ul>
+                        <strong>Entrega:</strong> 12 de mayo (20%)
+                    </div>
+                </div>
+                
+                <div class="guia-box" style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%);">
+                    <h3>📝 Guía 6: Entrega Final</h3>
+                    <div class="guia-content">
+                        <strong>Objetivo:</strong> Presentar el anteproyecto urbano arquitectónico sostenible completo<br><br>
+                        <strong>Entregables finales:</strong>
+                        <ul>
+                            <li>Proyecto urbano completo (escala barrio)</li>
+                            <li>Proyecto arquitectónico detallado</li>
+                            <li>Maqueta final de conjunto</li>
+                            <li>Memoria integral de sostenibilidad</li>
+                            <li>Láminas de presentación profesionales</li>
+                            <li>Documentación técnica</li>
+                            <li>Presentación oral</li>
+                        </ul>
+                        <strong>Entrega:</strong> 26 de mayo (30%)
+                    </div>
+                </div>
+                
+                <div class="recursos">
+                    <h3>🎯 Atributos de Sostenibilidad a Aplicar</h3>
+                    <ul>
+                        <li><strong>Compacidad:</strong> Densidad adecuada y uso eficiente del suelo</li>
+                        <li><strong>Complejidad:</strong> Diversidad de usos y actividades</li>
+                        <li><strong>Eficiencia:</strong> Metabolismo urbano sostenible</li>
+                        <li><strong>Cohesión social:</strong> Espacios de encuentro y convivencia</li>
+                        <li><strong>Biodiversidad:</strong> Infraestructura verde y ecológica</li>
+                        <li><strong>Movilidad sostenible:</strong> Prioridad peatonal y ciclística</li>
+                        <li><strong>Espacio público:</strong> Calidad y accesibilidad</li>
+                        <li><strong>Adaptación climática:</strong> Resiliencia ante cambio climático</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- VIDEOS -->
+            <div id="videos" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">🎥 Videos & TED Talks Recomendados</h2>
+                
+                <div class="resource-card">
+                    <h4>🎤 TED Talks Obligatorios (del programa)</h4>
+                    <div class="resource-links">
+                        <a href="https://www.ted.com/talks/jeff_speck_4_ways_to_make_a_city_more_walkable?language=es" target="_blank">▶ Jeff Speck: 4 maneras de hacer una ciudad más peatonal (18 min)</a>
+                        <a href="https://www.ted.com/talks/jeff_speck_the_walkable_city?language=es" target="_blank">▶ Jeff Speck: La ciudad para caminar (16 min)</a>
+                        <a href="https://www.ted.com/talks/peter_calthorpe_7_principles_for_building_better_cities?language=es" target="_blank">▶ Peter Calthorpe: 7 principios para construir mejores ciudades (14 min)</a>
+                        <a href="https://www.ted.com/talks/amanda_burden_how_public_spaces_make_cities_work?language=es" target="_blank">▶ Amanda Burden: Cómo los espacios públicos hacen funcionar las ciudades (18 min)</a>
+                        <a href="https://www.ted.com/talks/ryan_gravel_how_an_old_loop_of_railroads_is_changing_the_face_of_a_city?language=es" target="_blank">▶ Ryan Gravel: Cómo un viejo circuito de vías está cambiando la ciudad (11 min)</a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>🌍 Sostenibilidad Urbana - Conceptos</h4>
+                    <div class="resource-links">
+                        <a href="https://www.youtube.com/watch?v=CsrOD6IYq5c" target="_blank">▶ ¿Qué es la sostenibilidad urbana?</a>
+                        <a href="https://www.youtube.com/watch?v=lHL8kR9FHjQ" target="_blank">▶ Ciudades sostenibles y desarrollo urbano</a>
+                        <a href="https://www.youtube.com/watch?v=AhebHr5paqU" target="_blank">▶ ODS 11: Ciudades y comunidades sostenibles</a>
+                        <a href="https://www.youtube.com/watch?v=zDHpf9S5rPM" target="_blank">▶ Agenda 2030 y ciudades sostenibles</a>
+                        <a href="https://www.youtube.com/watch?v=FUCkUBP8AyU" target="_blank">▶ Cambio climático y ciudades - adaptación urbana</a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>🏙️ Barrios Sostenibles - Casos de Estudio</h4>
+                    <div class="resource-links">
+                        <a href="https://www.youtube.com/watch?v=QFAVvhIlk3w" target="_blank">▶ Vauban, Friburgo: El barrio sostenible modelo de Alemania</a>
+                        <a href="https://www.youtube.com/watch?v=5uY8MmwZ01E" target="_blank">▶ BedZED: Primera comunidad carbono neutral del Reino Unido</a>
+                        <a href="https://www.youtube.com/watch?v=oRQPJJ6uWaI" target="_blank">▶ Nordhavn: El distrito sostenible de Copenhague</a>
+                        <a href="https://www.youtube.com/watch?v=M9o4ANk7Too" target="_blank">▶ Masdar City: Ciudad carbono neutral en Abu Dhabi</a>
+                        <a href="https://www.youtube.com/watch?v=jPD72VhHHf4" target="_blank">▶ Hammarby Sjöstad: Ecobarrio en Estocolmo</a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>🏘️ Vivienda Colectiva Sostenible</h4>
+                    <div class="resource-links">
+                        <a href="https://www.youtube.com/watch?v=0aUav1lx3rA" target="_blank">▶ Historia de la vivienda colectiva</a>
+                        <a href="https://www.youtube.com/watch?v=SaJcKbR2eZc" target="_blank">▶ Vivienda social sostenible en Latinoamérica</a>
+                        <a href="https://www.youtube.com/watch?v=OQRT_XQzBnE" target="_blank">▶ Alejandro Aravena: Vivienda incremental - Elemental</a>
+                        <a href="https://www.youtube.com/watch?v=o0I0Poe3qlg" target="_blank">▶ Vivienda colectiva contemporánea</a>
+                        <a href="https://www.youtube.com/watch?v=8Z0V2SRjuuQ" target="_blank">▶ 8 House de BIG: Vivienda colectiva innovadora</a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>🌳 Espacio Público y Ciudad</h4>
+                    <div class="resource-links">
+                        <a href="https://www.youtube.com/watch?v=HY3G9q2tEEs" target="_blank">▶ Jan Gehl: Ciudades para personas</a>
+                        <a href="https://www.youtube.com/watch?v=RlwlV4hcBac" target="_blank">▶ Enrique Peñalosa: Por qué los autobuses representan democracia</a>
+                        <a href="https://www.youtube.com/watch?v=2az3uqfVkvE" target="_blank">▶ La importancia del espacio público en las ciudades</a>
+                        <a href="https://www.youtube.com/watch?v=dufkgjsc4Qs" target="_blank">▶ Placemaking: Creando espacios públicos significativos</a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>🏗️ Construcción y Arquitectura Sostenible</h4>
+                    <div class="resource-links">
+                        <a href="https://www.youtube.com/watch?v=jHUMaJphBdE" target="_blank">▶ Estructura y sostenibilidad en vivienda</a>
+                        <a href="https://www.youtube.com/watch?v=pP7Lvi5KsIM" target="_blank">▶ Arquitectura bioclimática - estrategias pasivas</a>
+                        <a href="https://www.youtube.com/watch?v=UrBur5PFn9w" target="_blank">▶ Materiales sostenibles en construcción</a>
+                        <a href="https://www.youtube.com/watch?v=KnKUXmzMBFE" target="_blank">▶ Certificación LEED y edificios verdes</a>
+                        <a href="https://www.youtube.com/watch?v=7H6VJmiqQcg" target="_blank">▶ Passive House: Edificios de ultra-bajo consumo</a>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>🚶 Movilidad Sostenible</h4>
+                    <div class="resource-links">
+                        <a href="https://www.youtube.com/watch?v=N-b5XBlYtmc" target="_blank">▶ Ciudades para bicicletas - Copenhague</a>
+                        <a href="https://www.youtube.com/watch?v=GlXNZTDYt2s" target="_blank">▶ Superilles Barcelona: Supermanzanas peatonales</a>
+                        <a href="https://www.youtube.com/watch?v=WZ06F5RHWew" target="_blank">▶ Urbanismo táctico y movilidad sostenible</a>
+                        <a href="https://www.youtube.com/watch?v=ODTp3TI0d9A" target="_blank">▶ Transporte público y ciudad sostenible</a>
+                    </div>
+                </div>
+                
+                <div class="tips">
+                    <h3>💡 Consejo</h3>
+                    <ul>
+                        <li>Vean los TED Talks obligatorios en las primeras semanas</li>
+                        <li>Tomen notas de los casos de estudio para inspirarse</li>
+                        <li>Analicen cómo se aplican los atributos de sostenibilidad en cada caso</li>
+                        <li>Comparen los ejemplos internacionales con el contexto colombiano</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- RECURSOS -->
+            <div id="recursos" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">📚 Recursos y Bibliografía</h2>
+                
+                <div class="recursos">
+                    <h3>📖 Bibliografía Fundamental</h3>
+                    <ul>
+                        <li><strong>Castañeda, J.C. (2022)</strong> - La ciudad sostenible: criterios de diseño urbano y arquitectónico</li>
+                        <li><strong>Rogers, R. (2000)</strong> - Ciudades para un pequeño planeta</li>
+                        <li><strong>Sherwood, R. (1983)</strong> - Vivienda: Prototipos del Movimiento Moderno</li>
+                        <li><strong>De la Puerta, J.M. (2010)</strong> - Vivienda, envolvente, hueco</li>
+                        <li><strong>Jacobs, J. (1961)</strong> - Muerte y vida de las grandes ciudades</li>
+                        <li><strong>Lynch, K. (1970)</strong> - La Imagen de la Ciudad</li>
+                        <li><strong>Higueras, E. (2006)</strong> - Urbanismo bioclimático</li>
+                    </ul>
+                </div>
+                
+                <div class="recursos">
+                    <h3>📋 Documentos Normativos</h3>
+                    <ul>
+                        <li><strong>ONU (1987)</strong> - Nuestro Futuro Común (Informe Brundtland)</li>
+                        <li><strong>ONU (2015)</strong> - Agenda 2030 para el Desarrollo Sostenible</li>
+                        <li><strong>POT Medellín (2014)</strong> - Acuerdo 48 de 2014</li>
+                        <li><strong>NSR-10 (2010)</strong> - Reglamento Colombiano de Construcción Sismo Resistente</li>
+                        <li><strong>AMVA (2006)</strong> - Directrices Metropolitanas de Ordenamiento Territorial</li>
+                    </ul>
+                </div>
+                
+                <div class="recursos">
+                    <h3>🌐 Recursos Online Obligatorios</h3>
+                    <ul>
+                        <li><strong>My Neighbourhood</strong> - UN-Habitat Urban Lab (2024): Check list de principios de diseño urbano</li>
+                        <li><strong>A New Strategy of Sustainable Neighbourhood Planning</strong> - ONU-Habitat (2014)</li>
+                        <li><strong>Cartilla Ecobarrios</strong> - Secretaría Distrital del Hábitat Bogotá (2021)</li>
+                        <li><strong>Certificación del Urbanismo Ecológico</strong> - Salvador Rueda et al. (2012)</li>
+                    </ul>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>🌍 Casos de Estudio Internacionales</h4>
+                    <p style="margin: 10px 0; color: #666;">Ejemplos mencionados en el programa:</p>
+                    <ul style="margin-left: 20px; color: #555;">
+                        <li><strong>Nordhavn, Copenhague (Dinamarca)</strong> - "Laboratorio urbano" de barrio sostenible</li>
+                        <li><strong>Godoy Cruz, Mendoza (Argentina)</strong> - Plan de Carbono Neutro para 2030</li>
+                        <li><strong>Vauban, Friburgo (Alemania)</strong> - Barrio sin coches, energía solar</li>
+                        <li><strong>BedZED, Londres (UK)</strong> - Primera comunidad carbono neutral</li>
+                    </ul>
+                </div>
+                
+                <div class="tips">
+                    <h3>🔧 Herramientas Recomendadas</h3>
+                    <ul>
+                        <li><strong>SketchUp / Rhino:</strong> Modelado 3D urbano</li>
+                        <li><strong>AutoCAD / Revit:</strong> Planimetría técnica</li>
+                        <li><strong>Ecotect / Climate Consultant:</strong> Análisis bioclimático</li>
+                        <li><strong>Google Earth:</strong> Análisis del sitio y contexto</li>
+                        <li><strong>Adobe Suite:</strong> Presentaciones y renders</li>
+                    </ul>
+                </div>
+                
+                <div class="recursos">
+                    <h3>📞 Contacto Profesores</h3>
+                    <ul>
+                        <li><strong>Arq. Juan Carlos Castañeda</strong> (Coordinador): jcastaneda@unal.edu.co</li>
+                        <li><strong>Arq. Verónica Ortiz:</strong> vaortizmu@unal.edu.co</li>
+                        <li><strong>Arq. Álvaro Acosta:</strong> ahacostap@unal.edu.co</li>
+                        <li><strong>Horario:</strong> Martes y Jueves 2-6 pm</li>
+                        <li><strong>Salón:</strong> 24-305</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- EVALUACIÓN -->
+            <div id="evaluacion" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">📊 Sistema de Evaluación</h2>
+                
+                <div class="tips">
+                    <h3>⚠️ Requisitos Importantes</h3>
+                    <ul>
+                        <li><strong>Asistencia mínima:</strong> 90% obligatoria para aprobar</li>
+                        <li><strong>Trabajo en grupos:</strong> Conformación desde la semana 1</li>
+                        <li><strong>Entregas puntuales:</strong> No se aceptan entregas tardías</li>
+                        <li><strong>Proceso continuo:</strong> Cada entrega es base para la siguiente</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">📋 Distribución de Evaluaciones</h3>
+                
+                <div class="evaluation-grid header">
+                    <div>ENTREGA</div>
+                    <div>VALOR</div>
+                </div>
+                
+                <div class="evaluation-grid">
+                    <div><strong>Entrega 1:</strong> Evaluación Sostenibilidad Barrial (Feb 17)</div>
+                    <div>10%</div>
+                </div>
+                
+                <div class="evaluation-grid">
+                    <div><strong>Entrega 2:</strong> Esquema Básico Urbano Sostenible (Mar 10)</div>
+                    <div>10%</div>
+                </div>
+                
+                <div class="evaluation-grid">
+                    <div><strong>Entrega 3:</strong> Anteproyecto Urbano Sostenible (Mar 24)</div>
+                    <div>20%</div>
+                </div>
+                
+                <div class="evaluation-grid">
+                    <div><strong>Entrega 4:</strong> Esquema Básico Arquitectónico (Abr 21)</div>
+                    <div>10%</div>
+                </div>
+                
+                <div class="evaluation-grid">
+                    <div><strong>Entrega 5:</strong> Anteproyecto Arquitectónico (May 12)</div>
+                    <div>20%</div>
+                </div>
+                
+                <div class="evaluation-grid" style="background: #d4edda;">
+                    <div><strong>ENTREGA FINAL:</strong> Anteproyecto Completo (May 26)</div>
+                    <div><strong>30%</strong></div>
+                </div>
+                
+                <div class="evaluation-grid header" style="margin-top: 20px;">
+                    <div>TOTAL</div>
+                    <div>100%</div>
+                </div>
+                
+                <div class="week-grid" style="margin-top: 30px;">
+                    <div class="week-card" style="border-left: 4px solid #3498db;">
+                        <h3>Criterios de Evaluación</h3>
+                        <ul class="week-tasks">
+                            <li>Aplicación de atributos de sostenibilidad</li>
+                            <li>Cumplimiento de indicadores urbanos</li>
+                            <li>Calidad del diseño urbano y arquitectónico</li>
+                            <li>Coherencia entre escalas (urbano-arquitectónico)</li>
+                            <li>Innovación y creatividad</li>
+                            <li>Calidad de representación</li>
+                            <li>Memoria técnica de sostenibilidad</li>
+                            <li>Presentación oral del proyecto</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="week-card" style="border-left: 4px solid #2ecc71;">
+                        <h3>Aspectos Clave de Sostenibilidad</h3>
+                        <ul class="week-tasks">
+                            <li>Densidad y compacidad urbana</li>
+                            <li>Diversidad de usos (complejidad)</li>
+                            <li>Calidad del espacio público</li>
+                            <li>Movilidad sostenible</li>
+                            <li>Infraestructura verde</li>
+                            <li>Eficiencia energética</li>
+                            <li>Gestión del agua</li>
+                            <li>Adaptación al cambio climático</li>
+                            <li>Cohesión social</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="recursos" style="margin-top: 30px;">
+                    <h3>📝 Recomendaciones para las Entregas</h3>
+                    <ul>
+                        <li>Cada entrega es acumulativa - construye sobre la anterior</li>
+                        <li>La maqueta es fundamental - trabájenla desde el inicio</li>
+                        <li>Documenten todo el proceso en bitácoras</li>
+                        <li>Justifiquen cada decisión de diseño con criterios de sostenibilidad</li>
+                        <li>Usen referencias de casos de estudio reales</li>
+                        <li>La memoria de sostenibilidad es tan importante como los planos</li>
+                        <li>Preparen bien las presentaciones orales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(checkbox => {
+            const saved = localStorage.getItem(checkbox.id);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+            
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+            });
+        });
+    </script>
+</body>
+</html>
